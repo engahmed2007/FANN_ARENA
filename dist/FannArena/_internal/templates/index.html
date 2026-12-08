@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فن أرينا — إدارة المحل</title>
+<link rel="preload" href="/static/fonts/Cairo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- شاشة تسجيل الدخول -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon">⠿</div>
+        <div>
+          <div class="brand-name" style="color:#141B3C;">فن أرينا</div>
+          <div class="brand-sub" style="color:#8B8FA0;">تسجيل الدخول</div>
+        </div>
+      </div>
+      <label>اسم المستخدم</label>
+      <input type="text" id="loginUsername" placeholder="اسم المستخدم" autocomplete="off">
+      <label>كلمة المرور</label>
+      <input type="password" id="loginPassword" placeholder="كلمة المرور">
+      <div id="loginError" class="login-error"></div>
+      <button id="loginBtn" class="login-btn">دخول</button>
+      <div class="login-hint">تجريبي: admin / admin123</div>
+    </div>
+  </div>
+
+  <div class="app" id="appRoot" style="display:none;">
+
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <div class="brand-name">فن أرينا</div>
+          <div class="brand-sub">إدارة المحل</div>
+        </div>
+        <div class="brand-icon">⠿</div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-page="pos">
+          <span class="nav-label">نقطة البيع</span>
+          <span class="nav-icon">🛒</span>
+        </button>
+        <button class="nav-item" data-page="inventory">
+          <span class="nav-label">الأصناف والمخزون</span>
+          <span class="nav-icon">📦</span>
+        </button>
+        <button class="nav-item" data-page="reports">
+          <span class="nav-label">التقارير</span>
+          <span class="nav-icon">📊</span>
+        </button>
+        <button class="nav-item" data-page="users">
+          <span class="nav-label">المستخدمون والصلاحيات</span>
+          <span class="nav-icon">👥</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="current-user-label">المستخدم الحالي</div>
+        <div class="current-user-box">
+          <span id="currentUserName">جاري التحميل...</span>
+          <button id="logoutBtn" class="logout-btn" title="تسجيل الخروج">⏻</button>
+        </div>
+        <div class="local-note">تُحفظ البيانات على هذا الجهاز فقط</div>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <div id="page-pos" class="page active">
+        <header class="page-header">
+          <h1>نقطة البيع</h1>
+          <p>اختر الأصناف لإضافتها إلى الفاتورة</p>
+        </header>
+
+        <div class="pos-layout">
+          <section class="products-area">
+            <div class="search-row">
+              <input type="text" id="searchInput" placeholder="ابحث عن صنف...">
+              <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="category-filters" id="categoryFilters">
+              <button class="chip active" data-cat="">الكل</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+              <!-- بطاقات الأصناف تتولد هنا -->
+            </div>
+          </section>
+
+          <aside class="invoice-panel">
+            <div class="invoice-card">
+              <div class="invoice-title">
+                <span class="invoice-icon">🧾</span>
+                <span>الفاتورة الحالية</span>
+              </div>
+
+              <div id="invoiceEmpty" class="invoice-empty">الفاتورة فارغة.</div>
+
+              <div id="invoiceItems" class="invoice-items"></div>
+
+              <div class="invoice-discount-row" id="discountRow" style="display:none;">
+                <label for="discountInput">الخصم</label>
+                <input type="number" id="discountInput" min="0" step="0.5" value="0">
+              </div>
+
+              <div class="invoice-totals">
+                <div class="totals-row">
+                  <span>الإجمالي الفرعي</span>
+                  <span id="subtotalValue">٠ ج.م</span>
+                </div>
+                <div class="totals-row main-total">
+                  <span>الإجمالي</span>
+                  <span id="totalValue">٠ ج.م</span>
+                </div>
+              </div>
+
+              <button id="checkoutBtn" class="checkout-btn" disabled>إتمام البيع</button>
+              <button id="clearCartBtn" class="clear-btn" style="display:none;">إفراغ الفاتورة</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="page-inventory" class="page">
+        <header class="page-header">
+          <h1>الأصناف والمخزون</h1>
+          <p>أضف وعدّل الأصناف وتابع الكميات المتاحة</p>
+        </header>
+
+        <div class="toolbar-row">
+          <div class="search-row" style="flex:1; margin-bottom:0;">
+            <input type="text" id="invSearchInput" placeholder="ابحث عن صنف...">
+            <span class="search-icon">🔍</span>
+          </div>
+          <button id="addCategoryBtn" class="secondary-btn">+ تصنيف جديد</button>
+          <button id="addProductBtn" class="primary-btn">+ إضافة صنف</button>
+        </div>
+
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الصنف</th>
+                <th>التصنيف</th>
+                <th>سعر التكلفة</th>
+                <th>سعر البيع</th>
+                <th>الكمية</th>
+                <th>الوحدة</th>
+                <th>الحالة</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="page-reports" class="page">
+        <header class="page-header">
+          <h1>التقارير</h1>
+          <p>ملخص المبيعات والأرباح والأصناف الأكثر مبيعًا</p>
+        </header>
+
+        <div class="toolbar-row">
+          <div class="date-filter">
+            <label>من</label>
+            <input type="date" id="reportFrom">
+            <label>إلى</label>
+            <input type="date" id="reportTo">
+            <button id="applyReportFilter" class="secondary-btn">تطبيق</button>
+            <button id="clearReportFilter" class="secondary-btn">كل الفترة</button>
+          </div>
+        </div>
+
+        <div class="summary-cards" id="summaryCards"></div>
+
+        <div class="reports-grid">
+          <div class="table-card">
+            <div class="table-card-title">الأصناف الأكثر مبيعًا</div>
+            <table class="data-table">
+              <thead>
+                <tr><th>الصنف</th><th>الكمية المباعة</th><th>إجمالي المبيعات</th></tr>
+              </thead>
+              <tbody id="topProductsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-title">أصناف على وشك النفاد</div>
+            <table class="data-table">
+              <thead>
+                <tr><th>الصنف</th><th>الكمية المتبقية</th><th>حد التنبيه</th></tr>
+              </thead>
+              <tbody id="lowStockBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-users" class="page">
+        <header class="page-header">
+          <h1>المستخدمون والصلاحيات</h1>
+          <p>إدارة حسابات الدخول وأدوار المستخدمين</p>
+        </header>
+
+        <div class="toolbar-row">
+          <div></div>
+          <button id="addUserBtn" class="primary-btn">+ مستخدم جديد</button>
+        </div>
+
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>اسم المستخدم</th>
+                <th>الاسم الكامل</th>
+                <th>الدور</th>
+                <th>الحالة</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

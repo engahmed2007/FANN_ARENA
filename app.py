@@ -39,6 +39,7 @@ SHOP_INFO = {
 }
 
 app = Flask(__name__, template_folder=resource_path("templates"), static_folder=resource_path("static"))
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400  # كاش يوم كامل لملفات الواجهة (الخط، CSS، JS)
 
 logging.basicConfig(
     filename=os.path.join(db.BASE_DIR, "error_log.txt"),
@@ -809,6 +810,30 @@ def print_invoice(sale_id):
 # ---------------------------------------------------------------------------
 # التشغيل
 # ---------------------------------------------------------------------------
+def _wait_for_server(host="127.0.0.1", port=5051, timeout=10):
+    """نستنى السيرفر يشتغل فعلاً قبل ما نفتح النافذة، عشان متظهرش صفحة فاضية/خطأ في الأول"""
+    import socket
+    import time
+
+    end = time.time() + timeout
+    while time.time() < end:
+        try:
+            with socket.create_connection((host, port), timeout=0.2):
+                return True
+        except OSError:
+            time.sleep(0.05)
+    return False
+
+
+def _warm_up():
+    """نحمّل مكتبات الطباعة في الخلفية بعد فتح البرنامج، عشان أول عملية بيع متتأخرش"""
+    try:
+        import PIL.Image, PIL.ImageDraw, PIL.ImageFont  # noqa: F401
+        import escpos.printer  # noqa: F401
+    except Exception:
+        pass
+
+
 def run_flask():
     app.run(host="127.0.0.1", port=5051, debug=False, use_reloader=False)
 
@@ -822,6 +847,8 @@ if __name__ == "__main__":
         import webview
 
         threading.Thread(target=run_flask, daemon=True).start()
+        threading.Thread(target=_warm_up, daemon=True).start()
+        _wait_for_server()
         webview.create_window("فن أرينا — نقطة البيع", "http://127.0.0.1:5051", width=1500, height=950, min_size=(1100, 700))
         webview.start()
     else:

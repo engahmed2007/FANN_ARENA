@@ -1,0 +1,34 @@
+2026-12-08 17:14:51,945 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5051
+2026-12-08 17:14:51,958 - [33mPress CTRL+C to quit[0m
+2026-12-08 17:14:57,218 - 127.0.0.1 - - [08/Dec/2026 17:14:57] "GET / HTTP/1.1" 200 -
+2026-12-08 17:14:57,574 - 127.0.0.1 - - [08/Dec/2026 17:14:57] "GET /static/fonts/Cairo.woff2 HTTP/1.1" 200 -
+2026-12-08 17:14:57,586 - 127.0.0.1 - - [08/Dec/2026 17:14:57] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-12-08 17:14:57,612 - 127.0.0.1 - - [08/Dec/2026 17:14:57] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-12-08 17:14:57,622 - 127.0.0.1 - - [08/Dec/2026 17:14:57] "GET /api/current_user HTTP/1.1" 200 -
+2026-12-08 17:14:57,638 - Unhandled exception on /favicon.ico:
+Traceback (most recent call last):
+  File "flask\app.py", line 880, in full_dispatch_request
+  File "flask\app.py", line 854, in dispatch_request
+  File "flask\app.py", line 463, in raise_routing_exception
+  File "flask\ctx.py", line 362, in match_request
+  File "werkzeug\routing\map.py", line 629, in match
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+2026-12-08 17:14:57,638 - 127.0.0.1 - - [08/Dec/2026 17:14:57] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2026-12-08 17:15:06,310 - 127.0.0.1 - - [08/Dec/2026 17:15:06] "POST /api/login HTTP/1.1" 200 -
+2026-12-08 17:15:06,317 - 127.0.0.1 - - [08/Dec/2026 17:15:06] "GET /api/categories HTTP/1.1" 200 -
+2026-12-08 17:15:06,321 - 127.0.0.1 - - [08/Dec/2026 17:15:06] "GET /api/cart HTTP/1.1" 200 -
+2026-12-08 17:15:06,323 - 127.0.0.1 - - [08/Dec/2026 17:15:06] "GET /api/products HTTP/1.1" 200 -
+2026-12-08 17:15:08,031 - 127.0.0.1 - - [08/Dec/2026 17:15:08] "POST /api/cart/add HTTP/1.1" 200 -
+2026-12-08 17:15:08,040 - 127.0.0.1 - - [08/Dec/2026 17:15:08] "GET /api/products HTTP/1.1" 200 -
+2026-12-08 17:15:10,144 - 127.0.0.1 - - [08/Dec/2026 17:15:10] "POST /api/checkout HTTP/1.1" 200 -
+2026-12-08 17:15:10,150 - 127.0.0.1 - - [08/Dec/2026 17:15:10] "GET /api/cart HTTP/1.1" 200 -
+2026-12-08 17:15:10,159 - 127.0.0.1 - - [08/Dec/2026 17:15:10] "GET /api/products HTTP/1.1" 200 -
+2026-12-08 17:15:10,777 - 127.0.0.1 - - [08/Dec/2026 17:15:10] "POST /api/cart/add HTTP/1.1" 200 -
+2026-12-08 17:15:10,793 - 127.0.0.1 - - [08/Dec/2026 17:15:10] "GET /api/products HTTP/1.1" 200 -
+2026-12-08 17:15:16,418 - 127.0.0.1 - - [08/Dec/2026 17:15:16] "POST /api/cart/add HTTP/1.1" 200 -
+2026-12-08 17:15:16,423 - 127.0.0.1 - - [08/Dec/2026 17:15:16] "GET /api/products HTTP/1.1" 200 -
+2026-12-08 17:15:17,808 - 127.0.0.1 - - [08/Dec/2026 17:15:17] "POST /api/checkout HTTP/1.1" 200 -
+2026-12-08 17:15:17,816 - 127.0.0.1 - - [08/Dec/2026 17:15:17] "GET /api/cart HTTP/1.1" 200 -
+2026-12-08 17:15:17,824 - 127.0.0.1 - - [08/Dec/2026 17:15:17] "GET /api/products HTTP/1.1" 200 -

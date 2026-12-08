@@ -1,2 +1,0 @@
-# FANN_ARENA
-
