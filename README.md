@@ -54,7 +54,7 @@ FannArena/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/engahmed2007/FANN_ARENA.git
 ```
 
 ### 2. Navigate to the Project Directory
