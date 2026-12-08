@@ -1,0 +1,6 @@
+﻿@echo off
+echo Installing requirements (first run only)...
+pip install Flask pywebview
+echo Starting Fann Arena...
+python app.py
+pause
